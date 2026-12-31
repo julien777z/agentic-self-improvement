@@ -7,7 +7,8 @@ trace it to the instruction or tool that caused it, and fix that on a draft pull
 
 ## Features
 
-- Reviews each task's process once when it ends, from its transcript and timings.
+- Reviews each task's process once when it ends, from its transcript and timings, with an optional
+  hook that asks for it when a turn ends without one.
 - Finds the slowest, repeated and timed-out commands across a day of Claude Code and Codex sessions.
 - Runs unattended on a schedule and opens draft pull requests with the fixes.
 - Has a fresh agent review each fix before reporting it done.
@@ -38,14 +39,55 @@ You also need:
 |---|---|---|
 | [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what counts as waste, when to look, and what is worth fixing. | At milestones and the end of a task. |
 | [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the past day's sessions and opens draft pull requests fixing the causes of lost time. | On your schedule, or when you ask. |
-| [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes and delivers the corrections it queued. | From the start of a task until its final report. |
+| [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes, delivers the corrections it queued, and holds the end-of-task hook. | From the start of a task until its final report. |
 
-Agents pick these up from their descriptions. To have the end-of-task review run every time, add this
-to your `AGENTS.md` or `CLAUDE.md`:
+## Turn On the End-of-Task Review
 
-```markdown
-- Start every task's notes with `process-ledger`, and run it again when the work settles, before the
-  final reply.
+Agents pick the skills up from their descriptions, but can finish a task without looking back. A small
+hook in `process-ledger` asks for it. When a turn ends, it tells the agent to continue if:
+
+- the turn did a task's worth of work and no task notes exist for the session; or
+- every step in the notes is done, but the look-back doesn't cover them.
+
+It asks at most once per turn, changes nothing itself, and is built for Claude Code and Codex. Paste this
+into the agent you want it in:
+
+```text
+Turn on the end-of-task review hook from the process-ledger skill, for every project, in the app you
+are running in.
+
+1. Find the installed skill's scripts/end_of_task.py and read it, so you know what you are adding. If
+   the skill is missing, run:
+   npx skills add julien777z/agentic-self-improvement --skill "*" -g
+2. Check that Python 3.11 or newer runs it: python3, or py -3 on Windows.
+3. Add it as a command hook on the Stop event in your user-level hook settings, by its full path, with
+   a 30-second timeout. Keep every hook already there. If this one is already there, change nothing.
+4. If your app has no such hook, add this line to your user-level instructions file instead:
+   Start every task's notes with process-ledger, and run it again when the work settles, before the
+   final reply.
+5. Show me the change, tell me if I have to approve or trust the hook, and how to remove it.
+```
+
+To do it yourself in Claude Code, add this to `~/.claude/settings.json`. In Codex, add it to
+`~/.codex/hooks.json` with `.agents` in place of `.claude`, then trust it in `/hooks`. On Windows, use
+`py -3` in place of `python3`, and in Codex write the full path in place of `$HOME`.
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/skills/process-ledger/scripts/end_of_task.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ## Run the Autopilot on a Schedule

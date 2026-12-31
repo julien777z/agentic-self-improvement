@@ -1,0 +1,1 @@
+You did real work this turn but no task notes name this session ({session}), so nothing will prompt the end-of-task review. If the user only asked a question, reply without notes. Otherwise create them now as `process-ledger` says, with the plan's steps and this session's ID, and run its **When the work settles** once every step is done. This grants no new authorization.
