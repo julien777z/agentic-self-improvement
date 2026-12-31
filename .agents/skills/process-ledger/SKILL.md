@@ -8,6 +8,10 @@ description: Keep private notes for a task and, once its work settles, run the e
 Corrections found mid-task are written at once but reviewed at the end, so they never stall the work
 that exposed them. The task notes carry them there, through compaction and restarts.
 
+## Dependencies
+
+- [`self-improvement-protocol`](https://github.com/julien777z/agentic-self-improvement/tree/main/.agents/skills/self-improvement-protocol)
+
 ## Task notes
 
 One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<task>.json` (under
@@ -34,7 +38,7 @@ One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<
 }
 ```
 
-`causes` is only for `agent-improvement-autopilot`'s rounds. Record facts as they happen. Only the
+`causes` is only for scheduled rounds over past sessions. Record facts as they happen. Only the
 user's own words count as a decision. After compaction, read the notes and git, never the summary.
 Only the session that owns the file writes it.
 

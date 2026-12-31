@@ -11,6 +11,7 @@ trace it to the instruction or tool that caused it, and fix that on a draft pull
 - Finds the slowest, repeated and timed-out commands across a day of Claude Code and Codex sessions.
 - Runs unattended on a schedule and opens draft pull requests with the fixes.
 - Has a fresh agent review each fix before reporting it done.
+- Runs on macOS, Linux and Windows.
 - Leaves every merge to you.
 
 ## Install
@@ -19,7 +20,7 @@ Install every skill with the [skills.sh](https://skills.sh) CLI, which asks whic
 them for:
 
 ```bash
-npx skills add julien777z/agentic-self-improvement --skill '*' -g
+npx skills add julien777z/agentic-self-improvement --skill "*" -g
 ```
 
 `-g` installs them for all your projects; leave it out to install into the current one. The skills
@@ -28,7 +29,6 @@ call each other, so keep the whole set. Check first for skills of your own with 
 
 You also need:
 
-- macOS or Linux
 - Node.js 22.20 or newer for the CLI, and Python 3.11 or newer for the scripts
 - `git` and the [GitHub CLI](https://cli.github.com/), signed in, for the draft pull requests
 
@@ -56,13 +56,13 @@ instructions:
 ```text
 Set up agent-improvement-autopilot to run every day at 08:00 my time, using the scheduler built into
 the app you are running in. If it has none that keeps running after this session ends, use my
-computer's own scheduler (cron or launchd) with your non-interactive command.
+computer's own scheduler (cron, launchd or Task Scheduler) with your non-interactive command.
 
 1. Check that a new session in this repository would find agent-improvement-autopilot,
    self-improvement-protocol and process-ledger, all from
    julien777z/agentic-self-improvement. If a skill of mine has one of those names, stop and ask me
    before replacing it. Then install any that are missing:
-   npx skills add julien777z/agentic-self-improvement --skill '*' -g
+   npx skills add julien777z/agentic-self-improvement --skill "*" -g
 2. Check that git, gh (signed in) and Python 3.11 or newer work from the environment the scheduled
    run will have, which may have a shorter PATH than this one.
 3. Look for a schedule that already does this job, under any name. If there is one, ask me whether to
@@ -77,7 +77,10 @@ computer's own scheduler (cron or launchd) with your non-interactive command.
 
 ### Set It Up Yourself
 
-With Claude Code and cron, add this in `crontab -e`:
+These examples use Claude Code. Change the folder to your own, and the command to the path that
+`which claude` prints (`where.exe claude` on Windows).
+
+On macOS or Linux, add this in `crontab -e`. The `PATH` line applies to every entry below it.
 
 ```cron
 PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
@@ -85,10 +88,17 @@ PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 0 8 * * * cd "$HOME/code/my-skills" && "$HOME/.local/bin/claude" -p "Run the agent-improvement-autopilot skill." --permission-mode auto >> "$HOME/agent-improvement.log" 2>&1
 ```
 
-Change the folder to your own, and the command to the path `which claude` prints. The `PATH` line
-applies to every entry below it. Set the time a few minutes ahead for the first run and read the log:
-cron may not reach the sign-ins your terminal uses. Each run covers the past 24 hours, and its report
-is the last thing it writes to the log.
+On Windows, create a task in Task Scheduler with a daily trigger at 08:00 and this action:
+
+| Field | Value |
+|---|---|
+| Program/script | `cmd` |
+| Add arguments | `/c ""%USERPROFILE%\.local\bin\claude.exe" -p "Run the agent-improvement-autopilot skill." --permission-mode auto >> "%USERPROFILE%\agent-improvement.log" 2>&1"` |
+| Start in | The folder holding your skills, such as `C:\code\my-skills` |
+
+Set the time a few minutes ahead for the first run and read the log: a scheduled run may not reach the
+sign-ins your terminal uses. Each run covers the past 24 hours, and its report is the last thing it
+writes to the log.
 
 ## What It Reads
 
@@ -104,8 +114,10 @@ and secrets out of pull requests; review each draft before you share it.
 git clone https://github.com/julien777z/agentic-self-improvement.git
 cd agentic-self-improvement
 npx skills add . --list
-python3 .agents/skills/self-improvement-protocol/scripts/find_slow_commands.py --hours 24
+python3 -m unittest discover tests
 ```
+
+On Windows, use `py -3` in place of `python3`.
 
 Skills live in `.agents/skills/`. [Agent Sync](https://github.com/julien777z/agent-sync-action)
 copies them to each harness's folder when a change reaches `main`.

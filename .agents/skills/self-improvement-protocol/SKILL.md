@@ -9,8 +9,9 @@ The agent's own work, process and guidance are as open to improvement as the pro
 code is the task's work, not this. Guidance here means the skills, rules, hooks and instruction files
 (`AGENTS.md`, `CLAUDE.md`) agents load.
 
-It works as one set with `process-ledger` and `agent-improvement-autopilot`. If a step names one that
-isn't installed, say which and skip that step.
+## Dependencies
+
+- [`process-ledger`](https://github.com/julien777z/agentic-self-improvement/tree/main/.agents/skills/process-ledger)
 
 ## What to look for
 
@@ -37,10 +38,10 @@ Trace a cause to its evidence before stating it.
   tell the user of a hold on work they asked for when it starts.
 - **End-of-task pass:** once, no iteration, sending no worker back to rework delivered work. Run
   `python3 scripts/find_slow_commands.py --session <this session's ID>` from this skill's folder
-  (Python 3.11 or newer). For each command it lists as cut off, run many times or among the slowest,
-  judge whether its answer needed all it ran, its cause, and what changed or why no correction was
-  needed. A busy computer is never the whole cause, since runs like this one keep it busy. Record
-  the pass in the task notes (`process-ledger`).
+  (Python 3.11 or newer; `py -3` in place of `python3` on Windows). For each command it lists as cut
+  off, run many times or among the slowest, judge whether its answer needed all it ran, its cause,
+  and what changed or why no correction was needed. A busy computer is never the whole cause, since
+  runs like this one keep it busy. Record the pass in the task notes (`process-ledger`).
 
 The session's ID is in the environment (`CLAUDE_CODE_SESSION_ID` in Claude Code, `CODEX_THREAD_ID` in
 Codex), else in the name of its transcript file. In a subagent it is the parent session's, whose

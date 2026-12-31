@@ -28,6 +28,7 @@ HEAVY_AFTER: Final[timedelta] = timedelta(seconds=30)
 EXCERPT_CHARACTERS: Final[int] = 200
 TIME_FORMAT: Final[str] = "%m-%d %H:%M"
 CALL_MARKS: Final[tuple[bytes, ...]] = (b'"tool_use"', b'"tool_result"')
+SHELL_TOOLS: Final[tuple[str, ...]] = ("Bash", "PowerShell")
 CODEX_COMMAND_MARK: Final[bytes] = b'"CommandExecution"'
 CUT_OFF_PATTERN: Final[re.Pattern[str]] = re.compile(
     r"^Command (?:did not complete within its \d+s timeout|timed out after \d)", re.MULTILINE
@@ -42,10 +43,11 @@ SEGMENT_PATTERN: Final[re.Pattern[str]] = re.compile(r"[\n;|&()]+|\$\(|\b(?:do|t
 ASSIGNMENT_PATTERN: Final[re.Pattern[str]] = re.compile(r"^\w+=\S*$")
 VARIABLE_PATTERN: Final[re.Pattern[str]] = re.compile(r"(?:^|[\s;&|(])(\w+)=([^\s;&|()$]+)")
 FUNCTION_PATTERN: Final[re.Pattern[str]] = re.compile(r"(\w+)\(\)\s*\{")
+EXECUTABLE_SUFFIX_PATTERN: Final[re.Pattern[str]] = re.compile(r"\.(?:exe|cmd|bat)$", re.IGNORECASE)
 PROGRAM_PATTERN: Final[re.Pattern[str]] = re.compile(r"^[A-Za-z_][\w.+-]+$")
 LAUNCHERS: Final[frozenset[str]] = frozenset(
-    {"bash", "bunx", "corepack", "env", "exec", "nice", "nohup", "npm", "npx", "pnpm", "python", "python3"}
-    | {"run", "sh", "sudo", "time", "timeout", "uv", "uvx", "yarn", "zsh"}
+    {"bash", "bunx", "corepack", "env", "exec", "nice", "nohup", "npm", "npx", "pnpm", "py", "python"}
+    | {"python3", "run", "sh", "sudo", "time", "timeout", "uv", "uvx", "yarn", "zsh"}
 )
 
 SUBCOMMAND_PROGRAMS: Final[frozenset[str]] = frozenset(
@@ -129,7 +131,11 @@ def program_names(command: str) -> set[str]:
         text = re.sub(rf"\$(?:{name}\b|\{{{name}\}})", lambda _match, value=value: value, text)
 
     for segment in SEGMENT_PATTERN.split(QUOTED_PATTERN.sub(" ", text)):
-        words = [word for word in segment.split() if not ASSIGNMENT_PATTERN.match(word)]
+        words = [
+            EXECUTABLE_SUFFIX_PATTERN.sub("", word)
+            for word in segment.split()
+            if not ASSIGNMENT_PATTERN.match(word)
+        ]
 
         while words and (words[0] in LAUNCHERS or words[0].startswith("-") or words[0].isdigit()):
             words = words[1:]
@@ -194,7 +200,7 @@ def read_claude_runs(path: Path, since: datetime, deadline: float) -> dict[str, 
             continue
 
         for part in content:
-            if part.get("type") == "tool_use" and str(part["name"]).endswith("Bash"):
+            if part.get("type") == "tool_use" and str(part["name"]).endswith(SHELL_TOOLS):
                 name = str(message.get("id"))
                 messages[part["id"]] = name
                 run = runs.setdefault(
@@ -257,6 +263,13 @@ def read_runs(path: Path, since: datetime, deadline: float) -> dict[str, Command
     read = read_codex_runs if path.name.startswith(CODEX_PREFIX) else read_claude_runs
 
     return read(path, since, deadline)
+
+
+def lower_priority() -> None:
+    """Give the current process less CPU priority where the system supports it."""
+
+    if hasattr(os, "nice"):
+        os.nice(NICENESS)
 
 
 def run_seconds(run: CommandRun) -> float:
@@ -341,6 +354,7 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> None:
     """Print the programs and commands that took the most time, and how many long ones overlapped."""
 
+    sys.stdout.reconfigure(encoding="utf-8")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     arguments = parse_arguments()
@@ -357,7 +371,7 @@ def main() -> None:
     runs: dict[str, CommandRun] = {}
     unread = 0
 
-    with ProcessPoolExecutor(WORKERS, initializer=os.nice, initargs=(NICENESS,)) as pool:
+    with ProcessPoolExecutor(WORKERS, initializer=lower_priority) as pool:
         for future in [pool.submit(partial(read_runs, path, since, deadline)) for path in paths]:
             try:
                 # A resumed or forked session's transcript repeats the messages of the one it came from.

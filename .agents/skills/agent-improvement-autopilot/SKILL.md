@@ -9,8 +9,10 @@ One unattended round on the agents' own process: find where the past day's sessi
 overloaded the computer, trace each loss to the guidance or tool that causes it, and fix the causes
 worth fixing. What the sessions built is not judged here.
 
-It needs `self-improvement-protocol` and `process-ledger`, installed from the same repository. If
-one is missing, report which and stop.
+## Dependencies
+
+- [`process-ledger`](https://github.com/julien777z/agentic-self-improvement/tree/main/.agents/skills/process-ledger)
+- [`self-improvement-protocol`](https://github.com/julien777z/agentic-self-improvement/tree/main/.agents/skills/self-improvement-protocol)
 
 ## Limits
 
@@ -32,14 +34,15 @@ closing its pull requests must undo everything it did.
 ## Survey
 
 1. From `self-improvement-protocol`'s folder, beside this skill's, run `python3
-   scripts/find_slow_commands.py --exclude <this session's ID>` (that skill says where the ID is).
+   scripts/find_slow_commands.py --exclude <this session's ID>` (that skill says where the ID is
+   and how to run it on Windows).
    It covers the Claude Code and Codex sessions on this computer over the past 24 hours: what each
    program took, the slowest commands, those cut off, and how many long ones overlapped. A message
    running several programs charges each its whole time, so a program's own cost lies between its
    `minutes alone` and its `minutes`. A Claude command moved to the background counts only until
    then, and a Codex command is never marked cut off. `--match <pattern>` counts one command across
    sessions; run it for each suspect.
-2. Read what holds the computer now, changing nothing: load average, memory pressure, and the top
+2. Read what holds the computer now, changing nothing: CPU load, memory use, and the top
    processes by CPU and memory, grouped by the session or checkout that started them.
 3. Read the task notes (`process-ledger` says where they live) for `look_back` and the `causes`
    earlier rounds judged, and in the transcripts the user's corrections and repeated requests, the
