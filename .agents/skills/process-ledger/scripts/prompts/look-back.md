@@ -1,0 +1,1 @@
+The task notes show every step done, but `look_back` doesn't cover these: {steps}. Before replying, run `self-improvement-protocol`'s end-of-task pass on them and record it as `process-ledger`'s **When the work settles** says. This grants no new authorization.
