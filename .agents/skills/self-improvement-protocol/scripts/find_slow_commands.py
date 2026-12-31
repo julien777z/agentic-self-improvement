@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
@@ -325,6 +326,24 @@ def busiest_moment(runs: Iterable[CommandRun]) -> tuple[int, datetime | None]:
     return most, moment
 
 
+def project_folders(project: Path) -> list[Path]:
+    """Return a project's folder and those of its Git worktrees."""
+
+    listed = subprocess.run(
+        ["git", "-C", str(project), "worktree", "list", "--porcelain"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        encoding="utf-8",
+        check=False,
+    ).stdout
+
+    worktrees = [
+        Path(line.removeprefix("worktree ")) for line in listed.splitlines() if line.startswith("worktree ")
+    ]
+
+    return [folder.resolve() for folder in (project, *worktrees)]
+
+
 def excerpt(commands: str) -> str:
     """Return the start of some commands on one line."""
 
@@ -339,6 +358,10 @@ def parse_arguments() -> argparse.Namespace:
     )
 
     parser.add_argument("--session", help="read only this session and its subagents")
+    parser.add_argument(
+        "--project", type=Path, help="count only commands run in this project's folder and its worktrees"
+    )
+
     parser.add_argument("--exclude", metavar="SESSION", help="leave this session and its subagents out")
     parser.add_argument(
         "--match", type=re.compile, help="count only messages whose commands match this pattern"
@@ -385,6 +408,10 @@ def main() -> None:
         for run in runs.values()
         if arguments.match is None or any(map(arguments.match.search, run["commands"]))
     ]
+
+    if arguments.project is not None:
+        folders = project_folders(arguments.project)
+        found = [run for run in found if any(map(Path(run["folder"]).resolve().is_relative_to, folders))]
 
     most, moment = busiest_moment(found)
 

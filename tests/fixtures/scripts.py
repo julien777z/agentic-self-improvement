@@ -120,23 +120,43 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
 
 
 @pytest.fixture
+def garden(tmp_path: Path) -> Path:
+    """Provide a project with a second worktree outside its folder, `greenhouse`."""
+
+    project = tmp_path / "garden"
+
+    for arguments in (
+        ["init", "--quiet", str(project)],
+        ["-C", str(project), "-c", "user.name=Ada", "-c", "user.email=ada@example.com"]
+        + ["commit", "--quiet", "--allow-empty", "--message", "Plant"],
+        ["-C", str(project), "worktree", "add", "--quiet", str(tmp_path / "greenhouse")],
+    ):
+        subprocess.run(["git", *arguments], check=True)
+
+    return project
+
+
+@pytest.fixture
 def survey(
-    tmp_path: Path, session: str, codex_session: str, run_script: Callable[..., str]
+    tmp_path: Path, garden: Path, session: str, codex_session: str, run_script: Callable[..., str]
 ) -> Callable[..., str]:
-    """Provide the slow-command survey over an hour-old session of each agent."""
+    """Provide the slow-command survey over Claude Code in a project and Codex in another."""
 
     started = datetime.now(UTC) - timedelta(hours=1)
 
     write_transcript(
         tmp_path / "claude" / "projects" / "garden" / f"{session}.jsonl",
         [
-            *create_claude_command("one", "Bash", "pytest tests → all", started, timedelta(seconds=90)),
+            *create_claude_command(
+                "one", "Bash", "pytest tests → all", started, timedelta(seconds=90), garden / "beds"
+            ),
             *create_claude_command(
                 "two",
                 "PowerShell",
                 "python.exe -m ruff.exe check",
                 started,
                 timedelta(seconds=60),
+                garden.parent / "greenhouse",
             ),
         ],
     )

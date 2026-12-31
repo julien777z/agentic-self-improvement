@@ -39,7 +39,7 @@ def write_transcript(path: Path, records: list[Record]) -> None:
 
 
 def create_claude_command(
-    message: str, tool: str, command: str, started: datetime, took: timedelta
+    message: str, tool: str, command: str, started: datetime, took: timedelta, folder: Path
 ) -> list[Record]:
     """Return the records of one Claude Code command."""
 
@@ -55,7 +55,7 @@ def create_claude_command(
     return [
         {
             "timestamp": started.isoformat(),
-            "cwd": "garden",
+            "cwd": str(folder),
             "message": {"id": message, "content": [call]},
         },
         {"timestamp": (started + took).isoformat(), "message": {"content": [result]}},

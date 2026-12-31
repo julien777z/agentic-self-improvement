@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from pathlib import Path
 
 
 class TestFindSlowCommands:
@@ -27,3 +28,12 @@ class TestFindSlowCommands:
 
         assert "cargo build" in output
         assert "pytest" not in output
+
+    def test_one_project(self, survey: Callable[..., str], garden: Path) -> None:
+        """Test that naming a project counts only commands run in its folder and worktrees."""
+
+        output = survey("--project", str(garden))
+
+        assert "pytest" in output
+        assert "ruff" in output
+        assert "cargo build" not in output

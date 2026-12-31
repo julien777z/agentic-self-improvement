@@ -1,13 +1,17 @@
 ---
 name: agent-improvement-autopilot
-description: Unattended round that finds what wasted agents' time or overloaded the computer over the past day and opens draft pull requests fixing the causes. Made to run on a schedule. Run only when the user or their schedule asks for it.
+description: Unattended round on one project that finds what wasted its agents' time or overloaded the computer since its last round and opens draft pull requests fixing the causes. Made to run on a schedule. Run only when the user or their schedule asks for it.
 ---
 
 # Agent Improvement Autopilot
 
-One unattended round on the agents' own process: find where the past day's sessions lost time or
-overloaded the computer, trace each loss to the guidance or tool that causes it, and fix the causes
-worth fixing. What the sessions built is not judged here.
+One unattended round on the agents' own process in the project it runs in: find where that project's
+sessions since the last round lost time or overloaded the computer, trace each loss to the guidance
+or tool that causes it, and fix the causes worth fixing. What the sessions built is not judged here.
+
+Instructions the user gave for the round, in its prompt or the project's guidance, replace the
+defaults here, such as the period, the branch and label, or which causes to look for. Only the user's
+words in the round's own prompt loosen a limit below.
 
 ## Dependencies
 
@@ -21,8 +25,9 @@ closing its pull requests must undo everything it did.
 
 - Never merge, enable auto-merge, mark ready for review, close someone's pull request, deploy,
   publish, release, comment, message, or change a credential, a permission or stored data.
-- Change only repositories the user owns or maintains. A cause in anyone else's, such as a
-  third-party tool, goes in the report.
+- Read and change only the project the round runs in, plus any other the user named for it, and only
+  where the user owns or maintains it. A cause anywhere else, such as the user's own settings, another
+  project or a third-party tool, goes in the report.
 - Never edit outside the round's own branches, worktrees and task notes, or message, stop or change
   another session, its processes or its branches.
 - Never install the round's guidance. It takes effect once the user merges it.
@@ -34,19 +39,21 @@ closing its pull requests must undo everything it did.
 ## Survey
 
 1. From `self-improvement-protocol`'s folder, beside this skill's, run `python3
-   scripts/find_slow_commands.py --exclude <this session's ID>` (that skill says where the ID is
-   and how to run it on Windows).
-   It covers the Claude Code and Codex sessions on this computer over the past 24 hours: what each
-   program took, the slowest commands, those cut off, and how many long ones overlapped. A message
-   running several programs charges each its whole time, so a program's own cost lies between its
+   scripts/find_slow_commands.py --project <the project's folder> --exclude <this session's ID>
+   --hours <hours since the last round, or 24 on the first>` (that skill says where the ID is and how
+   to run it on Windows).
+   It covers what Claude Code and Codex ran in the project and its worktrees over that time: what
+   each program took, the slowest commands, those cut off, and how many long ones overlapped. A
+   message running several programs charges each its whole time, so a program's own cost lies between its
    `minutes alone` and its `minutes`. A Claude command moved to the background counts only until
    then, and a Codex command is never marked cut off. `--match <pattern>` counts one command across
    sessions; run it for each suspect.
 2. Read what holds the computer now, changing nothing: CPU load, memory use, and the top
    processes by CPU and memory, grouped by the session or checkout that started them.
-3. Read the task notes (`process-ledger` says where they live) for `look_back` and the `causes`
-   earlier rounds judged, and in the transcripts the user's corrections and repeated requests, the
-   subagents launched, failed and relaunched, and calls failing the same way in several sessions.
+3. For the project's sessions only, read the task notes (`process-ledger` says where they live) for
+   `look_back` and the `causes` earlier rounds judged, and in the transcripts the user's corrections
+   and repeated requests, the subagents launched, failed and relaunched, and calls failing the same
+   way in several sessions.
    Many turns in a transcript's user role are another agent's brief or a notice.
 
 Transcripts live in `projects/` under `$CLAUDE_CONFIG_DIR` (default `~/.claude`) for Claude Code and
