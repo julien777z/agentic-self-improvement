@@ -1,6 +1,6 @@
 ---
 name: self-improvement-protocol
-description: How an agent improves its own work, process and guidance from evidence — what it delivers, wasted or repeated effort, and the guidance that let a miss through — and, when the user asks to harden the skills, how it measures them on seeded cases and fixes what they miss. Read at task milestones, before holding or deferring work, once at the end of a task, and when asked to harden or test skills.
+description: How an agent improves its own work, process and guidance from evidence — what it delivers, wasted or repeated effort, and the guidance that let a miss through. Read at task milestones, before holding or deferring work, and once at the end of a task.
 ---
 
 # Self-Improvement Protocol
@@ -9,8 +9,8 @@ The agent's own work, process and guidance are as open to improvement as the pro
 code is the task's work, not this. Guidance here means the skills, rules, hooks and instruction files
 (`AGENTS.md`, `CLAUDE.md`) agents load.
 
-It works as one set with `process-ledger`, `edit-skill`, `test-skill` and
-`agent-improvement-autopilot`. If a step names one that isn't installed, say which and skip that step.
+It works as one set with `process-ledger` and `agent-improvement-autopilot`. If a step names one that
+isn't installed, say which and skip that step.
 
 ## What to look for
 
@@ -51,10 +51,14 @@ commands the script then includes.
 - A flaw the user raises is always fixed. A flaw you find is fixed when it broke the user's request,
   cost real work, or will predictably recur; otherwise drop it and record nothing.
 - Fix it in the work in hand and in the guidance, or the tool that causes it, at the owner every
-  case shares, guidance through `edit-skill`, in the same turn, on a draft pull request. A finding
-  only recorded in notes is not fixed.
+  case shares, in the same turn, on a draft pull request. A finding only recorded in notes is not
+  fixed.
+- Change guidance where its source lives, never in an installed copy the next update overwrites. A gap
+  in a skill someone else publishes is fixed in the user's own guidance. Guidance in no repository
+  gets its proposed diff in the report instead of a pull request.
 - A self-found fix only closes its gap. It never removes, narrows or rewords away a behavior the
-  guidance allows, even one that looks redundant; that removal is a separate change the user decides.
+  guidance allows, even one that looks redundant; that removal is a separate change the user decides. Ask
+  before reversing a rule the user set.
 
 ## What evidence may leave the computer
 
@@ -62,21 +66,9 @@ Transcripts hold whatever sessions touched, credentials included. Commits, pull 
 other published text describe a finding in general terms: never a raw command, output, path, session
 ID, private repository name or secret from a transcript.
 
-## Harden
-
-When the user asks to harden or test how well the skills work, run `test-skill`'s seeded benchmark on
-the named flows, then for each planted issue a flow missed:
-
-1. Trace the miss to the skill that should have caught it, and why it didn't (not loaded, not routed,
-   crowded out, missing criterion).
-2. Fix the cause through `edit-skill`, preferring a trigger, a required output line or a script over
-   new prose.
-3. Rerun only the missed cases. Stop after two hardening rounds and report what still misses.
-
 ## Output
 
 ```markdown
 **Self-improvement:** <scope>
 - <skill or work>: <what the reader sees or the agent now does differently>
-- Benchmark: <caught / planted per flow, false flags, cost and time, before → after> (Harden only)
 ```

@@ -17,7 +17,7 @@ OWNER_PATTERN: Final[re.Pattern[bytes]] = re.compile(
 
 
 def record_files() -> Iterator[Path]:
-    """Yield every harness's session transcripts."""
+    """Yield Claude Code's and Codex's session transcripts."""
 
     home = Path.home()
     claude_homes = {Path(os.environ.get("CLAUDE_CONFIG_DIR", home / ".claude")), *home.glob(".claude*")}
@@ -25,7 +25,6 @@ def record_files() -> Iterator[Path]:
     folders = [
         *(path / "projects" for path in claude_homes),
         *(path / "sessions" for path in codex_homes),
-        home / ".cursor" / "projects",
     ]
 
     for folder in {path.resolve() for path in folders if path.is_dir()}:

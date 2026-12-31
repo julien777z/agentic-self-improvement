@@ -44,8 +44,8 @@ Only the session that owns the file writes it.
 2. Check the notes against their sources: the pull requests' heads and states, and what was pushed.
 3. Run `self-improvement-protocol`'s end-of-task pass once and record it as `look_back`. Repeat it
    only for work it hasn't covered.
-4. Take each queued correction through `test-skill` at its exact head and record the accepted
-   commit. A later edit to it is tested again.
+4. Have a fresh subagent that didn't write it review each queued correction, repair what it finds, and
+   record the accepted commit. A later edit is reviewed again.
 5. Leave each correction's pull request a draft until the user says to merge it. A task's passing
    checks or approved plan never authorize that merge.
 6. Report what was verified, and what each open pull request waits on.

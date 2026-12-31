@@ -10,8 +10,7 @@ trace it to the instruction or tool that caused it, and fix that on a draft pull
 - Reviews each task's process once when it ends, from its transcript and timings.
 - Finds the slowest, repeated and timed-out commands across a day of Claude Code and Codex sessions.
 - Runs unattended on a schedule and opens draft pull requests with the fixes.
-- Turns a correction you give an agent into a short, lasting change to its skills or rules.
-- Tests guidance changes with fresh agents, including against planted bugs.
+- Has a fresh agent review each fix before reporting it done.
 - Leaves every merge to you.
 
 ## Install
@@ -25,7 +24,7 @@ npx skills add julien777z/agentic-self-improvement --skill '*' -g
 
 `-g` installs them for all your projects; leave it out to install into the current one. The skills
 call each other, so keep the whole set. Check first for skills of your own with the same names, such as
-`edit-skill`, which the install would replace. Later, `npx skills update -g` fetches new versions.
+`process-ledger`, which the install would replace. Later, `npx skills update -g` fetches new versions.
 
 You also need:
 
@@ -37,11 +36,9 @@ You also need:
 
 | Skill | What it does | When it runs |
 |---|---|---|
-| [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what counts as waste, when to look, and what is worth fixing. | At milestones and the end of a task, or when you ask to harden your skills. |
+| [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what counts as waste, when to look, and what is worth fixing. | At milestones and the end of a task. |
 | [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the past day's sessions and opens draft pull requests fixing the causes of lost time. | On your schedule, or when you ask. |
 | [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes and delivers the corrections it queued. | From the start of a task until its final report. |
-| [`edit-skill`](.agents/skills/edit-skill/SKILL.md) | Finds the one file that owns a behavior and changes it in as few words as work. | When you correct an agent or ask for a guidance change. |
-| [`test-skill`](.agents/skills/test-skill/SKILL.md) | Validates, tries out and reviews a guidance change. | Before a guidance change is reported done. |
 
 Agents pick these up from their descriptions. To have the end-of-task review run every time, add this
 to your `AGENTS.md` or `CLAUDE.md`:
@@ -62,7 +59,7 @@ the app you are running in. If it has none that keeps running after this session
 computer's own scheduler (cron or launchd) with your non-interactive command.
 
 1. Check that a new session in this repository would find agent-improvement-autopilot,
-   self-improvement-protocol, process-ledger, edit-skill and test-skill, all from
+   self-improvement-protocol and process-ledger, all from
    julien777z/agentic-self-improvement. If a skill of mine has one of those names, stop and ask me
    before replacing it. Then install any that are missing:
    npx skills add julien777z/agentic-self-improvement --skill '*' -g
