@@ -1,0 +1,58 @@
+---
+name: process-ledger
+description: Keep private notes for a task and, once its work settles, run the end-of-task improvement pass and deliver the guidance corrections queued along the way. Use when a task starts, when guidance is corrected mid-task, and before the final report.
+---
+
+# Process Ledger
+
+Corrections found mid-task are written at once but reviewed at the end, so they never stall the work
+that exposed them. The task notes carry them there, through compaction and restarts.
+
+## Task notes
+
+One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<task>.json` (under
+`$XDG_STATE_HOME` when set), readable only by the user and free of secrets:
+
+```json
+{
+  "task": "<one line>",
+  "session": "<the owning session's ID>",
+  "plan": [{ "step": "<what it changes>", "status": "next | active | done | blocked" }],
+  "decisions": [{ "about": "<subject>", "words": "<the user's words>" }],
+  "corrections": [
+    {
+      "summary": "<what the guidance now does>",
+      "pull_request": "<URL>",
+      "head": "<pushed commit>",
+      "status": "queued | accepted | merged",
+      "waits_on": "<a review, an answer, or the user's word to merge>"
+    }
+  ],
+  "look_back": { "evidence": "<what was examined>", "outcome": "<what changed, or why nothing did>" },
+  "causes": [{ "cause": "<what wasted time>", "cost": "<measured>", "outcome": "fixed | dropped, and why" }],
+  "next_action": "<one line>"
+}
+```
+
+`causes` is only for `agent-improvement-autopilot`'s rounds. Record facts as they happen. Only the
+user's own words count as a decision. After compaction, read the notes and git, never the summary.
+Only the session that owns the file writes it.
+
+## When the work settles
+
+1. Start once every other step of the task is done, without waiting to be asked.
+2. Check the notes against their sources: the pull requests' heads and states, and what was pushed.
+3. Run `self-improvement-protocol`'s end-of-task pass once and record it as `look_back`. Repeat it
+   only for work it hasn't covered.
+4. Take each queued correction through `test-skill` at its exact head and record the accepted
+   commit. A later edit to it is tested again.
+5. Leave each correction's pull request a draft until the user says to merge it. A task's passing
+   checks or approved plan never authorize that merge.
+6. Report what was verified, and what each open pull request waits on.
+
+## Output
+
+```markdown
+**Guidance:** <corrections delivered, or "none">
+- <pull request>: <what agents now do differently> — <queued | accepted | merged>, <what it waits on>
+```
