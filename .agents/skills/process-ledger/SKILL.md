@@ -45,8 +45,8 @@ writes it.
 
 ## When the work settles
 
-1. Start once every step of the task is done, without waiting to be asked. Where the README's hook is
-   on, `scripts/end_of_task.py` asks when a turn ends without this.
+1. Start once every step of the task is done, without waiting to be asked. Where its hook is on,
+   `scripts/end_of_task.py` asks when a turn ends without this.
 2. Check the notes against their sources: the pull requests' heads and states, and what was pushed.
 3. Run `self-improvement-protocol`'s end-of-task pass once and record it as `look_back`, with the
    steps it `covers` named as the plan names them. Repeat it only for steps it hasn't covered.
