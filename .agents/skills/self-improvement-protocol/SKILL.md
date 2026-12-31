@@ -38,7 +38,7 @@ Trace a cause to its evidence before stating it.
   tell the user of a hold on work they asked for when it starts.
 - **End-of-task pass:** once, no iteration, sending no worker back to rework delivered work. Run
   `python3 scripts/find_slow_commands.py --session <this session's ID>` from this skill's folder
-  (Python 3.11 or newer; `py -3` in place of `python3` on Windows). For each command it lists as cut
+  (Python 3.12 or newer; `py -3` in place of `python3` on Windows). For each command it lists as cut
   off, run many times or among the slowest, judge whether its answer needed all it ran, its cause,
   and what changed or why no correction was needed. A busy computer is never the whole cause, since
   runs like this one keep it busy. Record the pass in the task notes (`process-ledger`).

@@ -23,14 +23,18 @@ Paste this into your coding agent:
 Set up https://github.com/julien777z/agentic-self-improvement for all my projects:
 
 - Install its skills: npx skills add julien777z/agentic-self-improvement --skill "*" -g -y
-- Turn on the end-of-task hook its README describes.
-- Schedule the agent-improvement-autopilot skill to run every day at 08:00 in this app.
+- Turn on the hook its README lists.
+- Schedule the agent-improvement-autopilot skill to run every day at 08:00 in this app, even after this session ends.
 
 Ask me before replacing anything I already have or granting permissions.
 ```
 
-To install only the skills, run the `npx` command yourself. You need Node.js 22.20 or newer, Python
-3.11 or newer, `git`, and the [GitHub CLI](https://cli.github.com/), signed in.
+To install only the skills, run the `npx` command yourself. It installs them for every agent on your
+computer and replaces skills with the same names; leave out `-y` to choose. `npx skills update -g`
+fetches new versions.
+
+You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
+[GitHub CLI](https://cli.github.com/), signed in.
 
 ## Skills
 
@@ -38,17 +42,13 @@ To install only the skills, run the `npx` command yourself. You need Node.js 22.
 |---|---|---|
 | [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what counts as waste, when to look, and what is worth fixing. | At milestones and the end of a task. |
 | [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the past day's sessions and opens draft pull requests fixing the causes of lost time. | On your schedule, or when you ask. |
-| [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes, delivers the corrections it queued, and holds the end-of-task hook. | From the start of a task until its final report. |
+| [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes and delivers the corrections it queued. | From the start of a task until its final report. |
 
-## End-of-Task Hook
+## Hooks
 
-Agents can finish a task without looking back. `process-ledger`'s `scripts/end_of_task.py`, run as a
-`Stop` hook in Claude Code or Codex, asks the agent to continue when:
-
-- the turn did a task's worth of work and no task notes exist for the session; or
-- every step in the notes is done, but the look-back doesn't cover them.
-
-It asks at most once per turn and changes nothing itself.
+| Hook | What it does | When it runs |
+|---|---|---|
+| [`end_of_task.py`](.agents/skills/process-ledger/scripts/end_of_task.py) | Sends the agent back, at most once per turn, if it did a task's worth of work without notes or finished without looking back. | When a turn ends (`Stop` in Claude Code and Codex). |
 
 ## What It Reads
 
@@ -64,10 +64,13 @@ and secrets out of pull requests; review each draft before you share it.
 git clone https://github.com/julien777z/agentic-self-improvement.git
 cd agentic-self-improvement
 npx skills add . --list
-python3 -m unittest discover tests
+uv sync --locked
+uv run --locked pytest
+uv run --locked black .
+uv run --locked pyright
 ```
 
-On Windows, use `py -3` in place of `python3`.
+The tests need [uv](https://docs.astral.sh/uv/), which installs Python and the test tools.
 
 Skills live in `.agents/skills/`. [Agent Sync](https://github.com/julien777z/agent-sync-action)
 copies them to each harness's folder when a change reaches `main`.

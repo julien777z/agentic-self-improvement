@@ -1,0 +1,36 @@
+[project]
+name = "agentic-self-improvement"
+version = "0.0.0"
+description = "Tests and tooling for the published agent skills."
+requires-python = ">=3.12,<3.16"
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+    "pyright>=1.1.411",
+]
+test = [
+    "pytest>=9.2.0",
+    "pytest-timeout>=2.4.0",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "test"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = ["error"]
+timeout = 30
+session_timeout = 60
+
+[tool.black]
+line-length = 110
+
+[tool.pyright]
+include = ["tests", ".agents/skills"]
+extraPaths = [".agents/skills/self-improvement-protocol/scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
