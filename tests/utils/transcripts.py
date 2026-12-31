@@ -9,15 +9,19 @@ CLAUDE_PROMPT: Final[Record] = {
     "type": "user",
     "message": {"content": "Sort the seed packets"},
 }
+
 CLAUDE_SUMMARY: Final[Record] = {**CLAUDE_PROMPT, "isCompactSummary": True}
+
 CLAUDE_CALL: Final[Record] = {
     "type": "assistant",
     "message": {"content": [{"type": "tool_use"}]},
 }
+
 CLAUDE_RESULT: Final[Record] = {
     "type": "user",
     "message": {"content": [{"type": "tool_result"}]},
 }
+
 CODEX_PROMPT: Final[Record] = {"payload": {"type": "task_started"}}
 CODEX_CALL: Final[Record] = {"payload": {"type": "function_call"}}
 CODEX_SUBAGENT: Final[Record] = {"payload": {"thread_source": "subagent"}}
@@ -45,6 +49,7 @@ def create_claude_command(
         "name": tool,
         "input": {"command": command},
     }
+
     result = {"type": "tool_result", "tool_use_id": f"use-{message}", "content": "done"}
 
     return [

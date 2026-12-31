@@ -89,6 +89,7 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
         if notes is not None:
             ledgers = tmp_path / "state" / "agent-ledgers"
             ledgers.mkdir(parents=True)
+
             (ledgers / "seeds.json").write_text(json.dumps({"session": session, **notes}), encoding=encoding)
             (ledgers / "damaged.json").write_bytes(b"\xff\xfe\x00")
 
@@ -97,6 +98,7 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
             "transcript_path": str(path),
             "stop_hook_active": continued,
         }
+
         output = run_script("process-ledger/scripts/end_of_task.py", stdin=json.dumps(event))
 
         if not output:
@@ -131,6 +133,7 @@ def survey(
             ),
         ],
     )
+
     write_transcript(
         tmp_path / "codex" / "sessions" / f"rollout-{codex_session}.jsonl",
         [
