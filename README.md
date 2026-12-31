@@ -1,6 +1,6 @@
 # Agentic Self-Improvement
 
-[![skills.sh](https://skills.sh/b/julien777z/agentic-self-improvement)](https://skills.sh/julien777z/agentic-self-improvement)
+[![View on skills.sh](https://img.shields.io/badge/skills.sh-View_skills-black)](https://skills.sh/julien777z/agentic-self-improvement)
 
 Agent skills that let coding agents improve how they work. They look back at what a session wasted,
 trace it to the instruction or tool that caused it, and fix that on a draft pull request you review.
@@ -29,9 +29,9 @@ Set up https://github.com/julien777z/agentic-self-improvement for all my project
 Ask me before replacing anything I already have or granting permissions.
 ```
 
-To install only the skills, run the `npx` command yourself. It installs them for every agent on your
-computer and replaces skills with the same names; leave out `-y` to choose. `npx skills update -g`
-fetches new versions.
+To install only the skills, run the `npx` command yourself. `-g` installs them for all your projects;
+without it, they go into the current one. `-y` picks every agent on your computer and replaces skills
+with the same names; leave it out to choose. `npx skills update -g` fetches new versions.
 
 You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 [GitHub CLI](https://cli.github.com/), signed in.

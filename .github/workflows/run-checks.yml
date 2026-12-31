@@ -13,6 +13,7 @@ jobs:
   check:
     name: Check skills
     runs-on: ${{ matrix.system }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:

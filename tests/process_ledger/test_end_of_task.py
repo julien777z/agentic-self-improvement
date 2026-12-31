@@ -14,7 +14,7 @@ from tests.utils.transcripts import (
 
 
 class TestEndOfTask:
-    """The hook that asks for the end-of-task review when a turn ends."""
+    """Test that the end-of-task hook asks for a review only when one is due."""
 
     @pytest.mark.parametrize(
         "transcript",
@@ -54,17 +54,18 @@ class TestEndOfTask:
         assert ask_to_continue(transcript) is None
 
     @pytest.mark.parametrize(
-        ("covers", "missing"),
+        ("reviewed", "missing"),
         [
-            pytest.param([], "these: Sort; Label.", id="none_covered"),
-            pytest.param(["Sort"], "these: Label.", id="one_covered"),
+            pytest.param({}, "these: Sort; Label.", id="no_look_back"),
+            pytest.param({"look_back": {"covers": []}}, "these: Sort; Label.", id="none_covered"),
+            pytest.param({"look_back": {"covers": ["Sort"]}}, "these: Label.", id="one_covered"),
         ],
     )
-    def test_missing_look_back(self, ask_to_continue: AskToContinue, covers: list[str], missing: str) -> None:
+    def test_missing_look_back(self, ask_to_continue: AskToContinue, reviewed: Record, missing: str) -> None:
         """Test that finished steps the look-back leaves out are named."""
 
         plan = [{"step": step, "status": "done"} for step in ("Sort", "Label")]
-        reason = ask_to_continue([CLAUDE_PROMPT], notes={"plan": plan, "look_back": {"covers": covers}})
+        reason = ask_to_continue([CLAUDE_PROMPT], notes={"plan": plan, **reviewed})
 
         assert reason is not None
         assert missing in reason

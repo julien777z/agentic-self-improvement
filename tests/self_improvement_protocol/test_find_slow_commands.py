@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 
 class TestFindSlowCommands:
-    """The slow-command survey over both agents' sessions."""
+    """Test that the slow-command survey reads both agents' sessions."""
 
     def test_ranked_programs(self, survey: Callable[..., str]) -> None:
         """Test that every shell's programs are listed by name, the longest first."""

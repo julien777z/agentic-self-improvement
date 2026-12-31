@@ -29,7 +29,10 @@ class AskToContinue(Protocol):
         notes: Record | None = None,
         encoding: str = "utf-8",
         continued: bool = False,
-    ) -> str | None: ...
+    ) -> str | None:
+        """Return why the turn should go on, or None when it may end."""
+
+        ...
 
 
 @pytest.fixture
@@ -51,6 +54,8 @@ def run_script(tmp_path: Path) -> Callable[..., str]:
     """Provide a call that runs a skill's script in a home folder of its own."""
 
     def _run(script: str, *arguments: str, stdin: str = "") -> str:
+        """Return what the script prints."""
+
         environment = {
             **os.environ,
             "HOME": str(tmp_path),
@@ -83,6 +88,8 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
         encoding: str = "utf-8",
         continued: bool = False,
     ) -> str | None:
+        """Return why the turn should go on, or None when it may end."""
+
         path = tmp_path / "session.jsonl"
         write_transcript(path, transcript)
 
@@ -143,6 +150,8 @@ def survey(
     )
 
     def _survey(*arguments: str) -> str:
+        """Return the survey's report."""
+
         return run_script("self-improvement-protocol/scripts/find_slow_commands.py", *arguments)
 
     return _survey
