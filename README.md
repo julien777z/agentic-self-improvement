@@ -27,10 +27,6 @@ Set up https://github.com/julien777z/agentic-self-improvement:
 - Ask me when the agent-improvement-autopilot skill should run, such as every day at 8 AM, and add a lasting schedule for it in this harness.
 ```
 
-To install only the skills, run the `npx` command yourself. `-g` installs them at the user level,
-since they review sessions from every project. `-y` picks the agents for you and replaces user-level
-skills with the same names; leave it out to choose. `npx skills update -g` fetches new versions.
-
 You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 [GitHub CLI](https://cli.github.com/), signed in.
 
