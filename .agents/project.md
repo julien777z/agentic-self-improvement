@@ -9,4 +9,4 @@ each one does.
 - Skills and scripts work on macOS, Linux and Windows. Give a system that lacks something its own
   route instead of narrowing what is supported.
 - Check a change with `npx skills add . --list`, which must list every skill, and
-  `python3 -m unittest discover tests` (`py -3` on Windows). Run Checks repeats both on all three systems.
+  `uv run --locked pytest`. Run Checks repeats both on all three systems, with Black and Pyright.

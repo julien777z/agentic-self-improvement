@@ -11,9 +11,7 @@ from models.session import SessionRecords
 CODEX_PREFIX: Final[str] = "rollout-"
 SESSION_ID: Final[str] = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 SESSION_ID_PATTERN: Final[re.Pattern[str]] = re.compile(SESSION_ID)
-OWNER_PATTERN: Final[re.Pattern[bytes]] = re.compile(
-    rf'"session_id":\s*"({SESSION_ID})"'.encode()
-)
+OWNER_PATTERN: Final[re.Pattern[bytes]] = re.compile(rf'"session_id":\s*"({SESSION_ID})"'.encode())
 
 
 def record_files() -> Iterator[Path]:

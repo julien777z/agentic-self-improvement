@@ -12,7 +12,8 @@ from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
 from typing import Final
-from urllib.parse import unquote
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
 from models.command import CommandRun, ProgramUse
 from transcripts import CODEX_PREFIX, owning_session, recent_sessions, record_files
@@ -224,6 +225,12 @@ def read_claude_runs(path: Path, since: datetime, deadline: float) -> dict[str, 
     return runs
 
 
+def local_path(folder: str) -> str:
+    """Return a folder's path on this system, given as a path or a `file:` address."""
+
+    return url2pathname(urlsplit(folder).path) if folder.startswith("file:") else folder
+
+
 def read_codex_runs(path: Path, since: datetime, deadline: float) -> dict[str, CommandRun]:
     """Return the shell commands a Codex transcript records as finished since a time, by their ID."""
 
@@ -247,7 +254,7 @@ def read_codex_runs(path: Path, since: datetime, deadline: float) -> dict[str, C
 
             runs[item["id"]] = CommandRun(
                 session=session,
-                folder=unquote(str(item["cwd"]).removeprefix("file://")),
+                folder=local_path(str(item["cwd"])),
                 started=ended - took,
                 ended=ended,
                 commands=[str(item["command"][-1])],
