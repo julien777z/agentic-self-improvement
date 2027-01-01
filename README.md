@@ -53,10 +53,10 @@ You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 
 The skills read the project's Claude Code and Codex session transcripts and task notes. A script
 searches the transcripts on your computer for the project's sessions and summarizes their commands;
-the agent then reads the parts that matter. Whatever it reads goes to that agent's model provider,
-including text from sessions you ran with another provider, and transcripts can contain secrets. The
-skills tell agents to keep commands, paths and secrets out of pull requests; review each draft before
-you share it.
+the agent then reads the parts that matter. A scheduled round also looks at which processes are using
+the computer. Whatever it reads goes to that agent's model provider, including text from sessions you
+ran with another provider, and transcripts can contain secrets. The skills tell agents to keep
+commands, paths and secrets out of pull requests; review each draft before you share it.
 
 ## Local Development
 

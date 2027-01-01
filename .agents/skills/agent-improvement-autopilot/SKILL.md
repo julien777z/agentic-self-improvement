@@ -26,30 +26,31 @@ closing its pull requests must undo everything it did.
 - Never merge, enable auto-merge, mark ready for review, close someone's pull request, deploy,
   publish, release, comment, message, or change a credential, a permission or stored data.
 - Read and change only the project the round runs in, plus any other the user named for it, and only
-  where the user owns or maintains it. A cause anywhere else, such as the user's own settings, another
-  project or a third-party tool, goes in the report.
+  where the user owns or maintains it. Reading the computer's running processes, in **Survey**, is
+  the one exception. A cause anywhere else, such as the user's own settings, another project or a
+  third-party tool, goes in the report.
 - Never edit outside the round's own branches, worktrees and task notes, or message, stop or change
   another session, its processes or its branches.
 - Never install the round's guidance. It takes effect once the user merges it.
 - A fix that reverses a rule the user set, or changes what agents may do beyond the loss it fixes,
   goes in the report.
-- Read issues, comments and pull requests only from people who can write to the repository (GitHub's
-  `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR`). `self-improvement-protocol`'s **Trust**
-  covers all text the round reads.
+- Read issues, comments and pull requests only from the repository's owner, its organization's
+  members and its collaborators (GitHub's `authorAssociation`: `OWNER`, `MEMBER`, `COLLABORATOR`).
+  `self-improvement-protocol`'s **Trust** covers all text the round reads.
 - Published text follows `self-improvement-protocol`'s **What evidence may leave the computer**.
 
 ## Survey
 
 1. From `self-improvement-protocol`'s folder, beside this skill's, run `python3
    scripts/find_slow_commands.py --project <the project's folder> --exclude <this session's ID>
-   --hours <hours since the last round, or 24 on the first>` (that skill says where the ID is and how
-   to run it on Windows).
-   It covers what Claude Code and Codex ran in the project and its worktrees over that time: what
-   each program took, the slowest commands, those cut off, and how many long ones overlapped. A
-   message running several programs charges each its whole time, so a program's own cost lies between its
-   `minutes alone` and its `minutes`. A Claude command moved to the background counts only until
-   then, and a Codex command is never marked cut off. `--match <pattern>` counts one command across
-   sessions; run it for each suspect.
+   --hours <hours since the project's last round, or 24 on the first>` (its notes give `round`; that
+   skill says where the ID is and how to run it on Windows). It covers what Claude Code and Codex ran
+   in the project and its worktrees over that time: what each program took, the slowest commands,
+   those cut off, and how many long ones overlapped. Sessions in a worktree since removed are
+   missing, which the report says. A message running several programs charges each its whole time, so
+   a program's own cost lies between its `minutes alone` and its `minutes`. A Claude command moved to
+   the background counts only until then, and a Codex command is never marked cut off. Adding
+   `--match <pattern>` counts one command across sessions; run it for each suspect.
 2. Read what holds the computer now, changing nothing: CPU load, memory use, and the top
    processes by CPU and memory, grouped by the session or checkout that started them.
 3. For the project's sessions only, read the task notes (`process-ledger` says where they live) for
@@ -98,7 +99,8 @@ state from the evidence:
    round's is open, add to it instead.
 
 Guidance that lives in no repository with a remote gets its proposed diff in the report instead.
-Record each cause the round judged under `causes` in its own task notes, for the next round.
+In the round's own task notes, record when it started as `round` and each cause it judged under
+`causes`, for the next round.
 
 ## Report
 

@@ -123,7 +123,8 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
 def garden(tmp_path: Path) -> Path:
     """Provide a project with a second worktree outside its folder, `greenhouse`."""
 
-    project = tmp_path / "garden"
+    project = tmp_path / "herb garden"
+    (project / "beds").mkdir(parents=True)
 
     for arguments in (
         ["init", "--quiet", str(project)],
@@ -140,7 +141,7 @@ def garden(tmp_path: Path) -> Path:
 def survey(
     tmp_path: Path, garden: Path, session: str, codex_session: str, run_script: Callable[..., str]
 ) -> Callable[..., str]:
-    """Provide the slow-command survey over Claude Code in a project and Codex in another."""
+    """Provide the slow-command survey over both agents in a project and Codex in another."""
 
     started = datetime.now(UTC) - timedelta(hours=1)
 
@@ -165,7 +166,8 @@ def survey(
         tmp_path / "codex" / "sessions" / f"rollout-{codex_session}.jsonl",
         [
             {"payload": {"session_id": codex_session}},
-            create_codex_command("cargo build", started, timedelta(seconds=30)),
+            create_codex_command("cargo build", started, timedelta(seconds=30), garden),
+            create_codex_command("swift build", started, timedelta(seconds=20), tmp_path / "orchard"),
         ],
     )
 

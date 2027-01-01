@@ -1,6 +1,8 @@
 from collections.abc import Callable
 from pathlib import Path
 
+import pytest
+
 
 class TestFindSlowCommands:
     """Test that the slow-command survey reads both agents' sessions."""
@@ -14,6 +16,7 @@ class TestFindSlowCommands:
             "pytest",
             "ruff",
             "cargo build",
+            "swift",
         ]
 
     def test_any_character(self, survey: Callable[..., str]) -> None:
@@ -24,16 +27,22 @@ class TestFindSlowCommands:
     def test_one_session(self, survey: Callable[..., str], codex_session: str) -> None:
         """Test that naming a session counts only its commands."""
 
-        output = survey("--session", codex_session)
+        table = survey("--session", codex_session).split("\n\n")[0].splitlines()
 
-        assert "cargo build" in output
-        assert "pytest" not in output
+        assert [row.split("\t")[0] for row in table[1:]] == ["cargo build", "swift"]
 
-    def test_one_project(self, survey: Callable[..., str], garden: Path) -> None:
-        """Test that naming a project counts only commands run in its folder and worktrees."""
+    @pytest.mark.parametrize(
+        ("folder", "programs"),
+        [
+            pytest.param(".", ["pytest", "ruff", "cargo build"], id="repository"),
+            pytest.param("beds", ["pytest"], id="folder_inside"),
+        ],
+    )
+    def test_one_project(
+        self, survey: Callable[..., str], garden: Path, folder: str, programs: list[str]
+    ) -> None:
+        """Test that a project counts only its folder's commands, and a repository its worktrees' too."""
 
-        output = survey("--project", str(garden))
+        table = survey("--project", str(garden / folder)).split("\n\n")[0].splitlines()
 
-        assert "pytest" in output
-        assert "ruff" in output
-        assert "cargo build" not in output
+        assert [row.split("\t")[0] for row in table[1:]] == programs

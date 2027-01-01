@@ -21,6 +21,7 @@ One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<
 {
   "task": "<one line>",
   "session": "<the owning session's ID>",
+  "project": "<the project's main folder>",
   "plan": [{ "step": "<what it changes>", "status": "next | active | done | blocked" }],
   "decisions": [{ "about": "<subject>", "words": "<the user's words>" }],
   "corrections": [
@@ -33,15 +34,16 @@ One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<
     }
   ],
   "look_back": { "covers": ["<each step reviewed>"], "evidence": "<what was examined>", "outcome": "<what changed, or why nothing did>" },
+  "round": "<when a scheduled round started>",
   "causes": [{ "cause": "<what wasted time>", "cost": "<measured>", "outcome": "fixed | dropped, and why" }],
   "next_action": "<one line>"
 }
 ```
 
-`session` is the ID `self-improvement-protocol` says how to find, and `causes` is only for scheduled
-rounds over past sessions. Record facts as they happen. Only the user's own words count as a decision.
-After compaction, read the notes and git, never the summary. Only the session that owns the file
-writes it.
+`session` is the ID `self-improvement-protocol` says how to find, and `round` and `causes` are only
+for scheduled rounds over past sessions. Record facts as they happen. Only the user's own words count
+as a decision. After compaction, read the notes and git, never the summary. Only the session that
+owns the file writes it.
 
 ## When the work settles
 

@@ -62,7 +62,7 @@ def create_claude_command(
     ]
 
 
-def create_codex_command(command: str, ended: datetime, took: timedelta) -> Record:
+def create_codex_command(command: str, ended: datetime, took: timedelta, folder: Path) -> Record:
     """Return the record of one Codex command."""
 
     return {
@@ -70,8 +70,8 @@ def create_codex_command(command: str, ended: datetime, took: timedelta) -> Reco
             "completed_at_ms": ended.timestamp() * 1000,
             "item": {
                 "type": "CommandExecution",
-                "id": "codex-1",
-                "cwd": "file:///garden",
+                "id": command,
+                "cwd": folder.as_uri(),
                 "command": ["shell", "-c", command],
                 "duration": {"secs": took.seconds, "nanos": 0},
             },

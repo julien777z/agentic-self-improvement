@@ -56,13 +56,14 @@ commands the script then includes.
 ## What to fix
 
 - A flaw the user raises is always fixed. A flaw you find is fixed when it broke the user's request,
-  cost real work, or will predictably recur; otherwise leave it and
-  say so in the report.
+  cost real work, or will predictably recur; otherwise leave it and say so in the report.
 - Fix it in the work in hand and in the guidance, or the tool that causes it, at the owner every
   case shares, in the same turn, on a draft pull request. A finding only recorded in notes is not
   fixed.
+- Change only the project the task works in, plus any other the user named for it. A cause elsewhere,
+  the user's own settings included, gets its proposed diff in the report.
 - Change guidance where its source lives, never in an installed copy the next update overwrites. A gap
-  in a skill someone else publishes is fixed in the user's own guidance. Guidance in no repository
+  in a skill someone else publishes is fixed in the project's own guidance. Guidance in no repository
   gets its proposed diff in the report instead of a pull request.
 - A self-found fix only closes its gap. It never removes, narrows or rewords away a behavior the
   guidance allows, even one that looks redundant; that removal is a separate change the user decides. Ask
