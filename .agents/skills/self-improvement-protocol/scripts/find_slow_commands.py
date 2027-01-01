@@ -375,6 +375,13 @@ def main() -> None:
 
     paths = [path for session in sessions for path in session["files"]]
     paths = [path for path in paths if path.stat().st_mtime >= since.timestamp()]
+
+    if arguments.session is not None and not paths:
+        sys.exit(
+            f"No transcript from the past {arguments.hours} hours belongs to session {arguments.session}. "
+            "Pass the harness's own session ID, not the ID of an app running it."
+        )
+
     runs: dict[str, CommandRun] = {}
     unread = 0
 

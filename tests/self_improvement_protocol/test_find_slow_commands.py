@@ -1,5 +1,8 @@
 from collections.abc import Callable
 from pathlib import Path
+from subprocess import CalledProcessError
+
+import pytest
 
 
 class TestFindSlowCommands:
@@ -29,6 +32,14 @@ class TestFindSlowCommands:
         table = survey("--session", codex_session).split("\n\n")[0].splitlines()
 
         assert [row.split("\t")[0] for row in table[1:]] == ["cargo build", "swift"]
+
+    def test_unknown_session(self, survey: Callable[..., str], capfd: pytest.CaptureFixture[str]) -> None:
+        """Test that naming a session without a transcript fails and says so."""
+
+        with pytest.raises(CalledProcessError):
+            survey("--session", "00000000-0000-4000-8000-000000000009")
+
+        assert "No transcript" in capfd.readouterr().err
 
     def test_folder(self, survey: Callable[..., str], codex_session: str, tmp_path: Path) -> None:
         """Test that a command's folder prints as the system writes it."""
