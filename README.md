@@ -9,6 +9,7 @@ trace it to the instruction or tool that caused it, and fix that on a draft pull
 
 - Reviews each task's process once when it ends, from its transcript and timings, with an optional
   hook that asks for it when a turn ends without one.
+- Checks whether each skill that ran did what it is for, and fixes the ones that fell short.
 - Finds the slowest, repeated and timed-out commands across recent Claude Code and Codex sessions.
 - Runs unattended on the schedule you choose and opens draft pull requests with the fixes.
 - Has a fresh agent review each fix before reporting it done.
@@ -34,8 +35,8 @@ You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 
 | Skill | What it does | When it runs |
 |---|---|---|
-| [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what counts as waste, when to look, and what is worth fixing. | At milestones and the end of a task. |
-| [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the sessions since its last round and opens draft pull requests fixing the causes of lost time. | On your schedule, or when you ask. |
+| [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what to look for, including skills that fell short of their purpose, and what is worth fixing. | At milestones, at the end of a task, and over past sessions when you ask. |
+| [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the sessions since its last round and opens draft pull requests fixing where skills fell short and time was lost. | On your schedule, or when you ask. |
 | [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes and delivers the corrections it queued. | From the start of a task until its final report. |
 
 ## Hooks
@@ -48,10 +49,11 @@ You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 
 The skills read Claude Code and Codex session transcripts and task notes. A script searches the
 transcripts on your computer, whichever project they come from, and summarizes their commands; the
-agent then reads the parts that matter. A scheduled round also looks at which processes are using the
-computer. Whatever it reads goes to that agent's model provider, including text from sessions you ran
-with another provider, and transcripts can contain secrets. The skills tell agents to keep commands,
-paths and secrets out of pull requests; review each draft before you share it.
+agent then reads the parts that matter. A look back over past sessions, scheduled or not, also looks
+at which processes are using the computer. Whatever it reads goes to that agent's model provider,
+including text from sessions you ran with another provider, and transcripts can contain secrets. The
+skills tell agents to keep commands, paths and secrets out of pull requests; review each draft before
+you share it.
 
 ## Local Development
 

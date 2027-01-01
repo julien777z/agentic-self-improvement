@@ -123,7 +123,7 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
 def survey(
     tmp_path: Path, session: str, codex_session: str, run_script: Callable[..., str]
 ) -> Callable[..., str]:
-    """Provide the slow-command survey over both agents' sessions, an hour old."""
+    """Provide the slow-command survey over both agents' sessions, an archived one included, an hour old."""
 
     started = datetime.now(UTC) - timedelta(hours=1)
 
@@ -151,6 +151,11 @@ def survey(
             create_codex_command("cargo build", started, timedelta(seconds=30), tmp_path / "herb garden"),
             create_codex_command("swift build", started, timedelta(seconds=20), tmp_path / "orchard"),
         ],
+    )
+
+    write_transcript(
+        tmp_path / "codex" / "archived_sessions" / "rollout-00000000-0000-4000-8000-000000000003.jsonl",
+        [create_codex_command("zig build", started, timedelta(seconds=10), tmp_path / "orchard")],
     )
 
     def _survey(*arguments: str) -> str:
