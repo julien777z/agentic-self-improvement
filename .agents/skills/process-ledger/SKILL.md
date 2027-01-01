@@ -33,16 +33,16 @@ One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<
     }
   ],
   "look_back": { "covers": ["<each step reviewed>"], "evidence": "<what was examined>", "outcome": "<what changed, or why nothing did>" },
-  "round": "<when a scheduled round started>",
-  "causes": [{ "cause": "<what was lost, and why>", "cost": "<measured>", "outcome": "fixed | not worth fixing | no room, and why" }],
+  "round": "<when an autopilot round started>",
+  "causes": [{ "cause": "<what was lost, and why>", "cost": "<measured>", "outcome": "fixed | not worth fixing | left to the user | no room, and why" }],
   "next_action": "<one line>"
 }
 ```
 
 `session` is the ID `self-improvement-protocol` says how to find, `causes` is only for look-backs
-over past sessions, and `round` only for scheduled ones. Record facts as they happen. Only the user's
-own words count as a decision. After compaction, read the notes and git, never the summary. Only the
-session that owns the file writes it.
+over past sessions, and `round` only for `agent-improvement-autopilot`'s. Record facts as they
+happen. Only the user's own words count as a decision. After compaction, read the notes and git,
+never the summary. Only the session that owns the file writes it.
 
 ## When the work settles
 

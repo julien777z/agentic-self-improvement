@@ -15,6 +15,7 @@ class TestFindSlowCommands:
             "ruff",
             "cargo build",
             "swift",
+            "zig",
         ]
 
     def test_any_character(self, survey: Callable[..., str]) -> None:

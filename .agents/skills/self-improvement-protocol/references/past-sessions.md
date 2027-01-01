@@ -7,30 +7,34 @@ skills.
 ## Survey
 
 1. From this skill's folder, run `python3 scripts/find_slow_commands.py --exclude <this session's ID>
-   --hours <length of the period>`. It shows, for what Claude Code and Codex ran on this computer over
-   that time, what each program took, the slowest commands, those cut off, and how many long ones
-   overlapped. A message running several programs charges each its whole time, so a program's own cost
-   lies between its `minutes alone` and its `minutes`. A Claude command moved to the background counts
-   only until then, and a Codex command is never marked cut off. `--match <pattern>` counts one command
-   across sessions; run it for each suspect.
+   --hours <length of the period, rounded up>`. It shows, for what Claude Code and Codex ran on this
+   computer over that time, what each program took, the slowest commands, those cut off, and how many
+   long ones overlapped. A message running several programs charges each its whole time, so a
+   program's own cost lies between its `minutes alone` and its `minutes`. A Claude command moved to
+   the background counts only until then, and a Codex command is never marked cut off. `--match
+   <pattern>` counts one command across sessions; run it for each suspect.
 2. Read what holds the computer now, changing nothing: CPU load, memory use, and the top processes by
    CPU and memory, grouped by the session or checkout that started them.
-3. Find the skills that ran: search the period's transcripts for calls to the `Skill` tool and for
-   reads of a `SKILL.md`, leaving out this session's. For each skill that shaped delivered work, read
-   what the user asked for, what the skill set out to do, what came out, and what the user said next.
-   Start where the user corrected, repeated or questioned something, then where one skill ran in
-   several sessions.
+3. Find the skills that ran: in the whole transcript of each session active in the period, since a
+   skill may have started before it, search for calls to the `Skill` tool, reads of a `SKILL.md` and
+   the user asking for a skill by name, leaving out this session's. A session that edited, reviewed
+   or listed a skill didn't use it, and a resumed session stored under two IDs is one. For each skill
+   that shaped delivered work, read what the user asked for, what the skill set out to do, what came
+   out, and what the user said next. Start where the user corrected, repeated or questioned
+   something, then where one skill ran in several sessions.
 4. Read the task notes (`process-ledger` says where they live) for `look_back` and the `causes`
-   earlier rounds judged, and in the transcripts the user's corrections and repeated requests, the
-   subagents launched, failed and relaunched, finished replies a hook sent back, and calls failing the
-   same way in several sessions. Many turns in a transcript's user role are another agent's brief or a
-   notice.
+   earlier look-backs judged, and in the transcripts the user's corrections and repeated requests,
+   the subagents launched, failed and relaunched, finished replies a hook sent back, and calls
+   failing the same way in several sessions. Many turns in a transcript's user role are another
+   agent's brief or a notice.
 
 Transcripts live in `projects/` under `$CLAUDE_CONFIG_DIR` (default `~/.claude`) for Claude Code and
-`sessions/` under `$CODEX_HOME` (default `~/.codex`) for Codex. They can run to hundreds of megabytes:
-search them and read around the hits, never whole. **Trust** and **What evidence may leave the
-computer** in this skill cover everything read here. Leave a session still running, and its branches,
-alone; a cause it is already fixing is its own.
+`sessions/` and `archived_sessions/` under `$CODEX_HOME` (default `~/.codex`) for Codex. When the
+survey counts nothing for a harness in use, find its real folder and run the survey again with that
+variable set. Transcripts can run to hundreds of megabytes: search them and read around the hits,
+never whole. **Trust** and **What evidence may leave the computer** in this skill cover everything read
+here. Leave a session still running, and its branches, alone; a cause it is already fixing is its
+own.
 
 ## Find the causes
 
@@ -54,17 +58,18 @@ session's slip is often every session's habit. For each cause, state from the ev
 - Never trade correctness for speed: a cheaper run must still catch what the full one is there to
   catch, with the full one kept where it decides, such as CI.
 - Skip a cause a fix has reached since those sessions ran, an open pull request fixes, or a closed
-  unmerged one proposed; look in the repository that owns it. Skip one an earlier round measured and
-  judged not worth fixing, unless its cost has grown; one a round had no room for stays a candidate. A
-  cause that came back after its fix merged is a new one: the fix failed. What a fix leaves counts as
-  its own cause, at its own cost.
+  unmerged one proposed; look in the repository that owns it. Skip one an earlier look-back judged
+  not worth fixing or left to the user, unless its cost has grown; one it had no room for stays a
+  candidate. A cause that came back after its fix merged is a new one: the fix failed. What a fix
+  leaves counts as its own cause, at its own cost.
 
 ## Fix
 
 1. Fix each chosen cause at the owner every case shares, as **What to fix** says. Work in a fresh
    worktree of the freshly fetched default branch.
 2. Measure the fixed run against the old one, and rerun a skill that fell short on the case that
-   showed it, or say in the pull request why that can't be done. Run the repository's own checks.
+   showed it, describing what it would send, publish, deploy or change outside the worktree instead
+   of doing it, or say in the pull request why that can't be done. Run the repository's own checks.
 3. Have a fresh subagent that didn't write the change review the whole diff, and repair what it finds
    before opening the pull request.
 

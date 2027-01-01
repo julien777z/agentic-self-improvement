@@ -22,7 +22,7 @@ def record_files() -> Iterator[Path]:
     codex_homes = {Path(os.environ.get("CODEX_HOME", home / ".codex")), *home.glob(".codex*")}
     folders = [
         *(path / "projects" for path in claude_homes),
-        *(path / "sessions" for path in codex_homes),
+        *(path / name for path in codex_homes for name in ("sessions", "archived_sessions")),
     ]
 
     for folder in {path.resolve() for path in folders if path.is_dir()}:
