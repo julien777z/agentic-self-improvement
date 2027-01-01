@@ -9,8 +9,8 @@ One unattended round on the agents' own process: find where sessions since the l
 or overloaded the computer, trace each loss to the guidance or tool that causes it, and fix the
 causes worth fixing. What the sessions built is not judged here.
 
-A round covers the project it runs in. It covers all the user's projects only when its prompt says the
-user chose that, so a schedule's prompt names its scope.
+A round covers the project it runs in. It covers all the user's projects only when its prompt says
+the user chose that, so a schedule's prompt names its scope.
 
 Instructions the user gave for the round, in its prompt or the project's guidance, replace the
 defaults here, such as the period, the branch and label, or which causes to look for. Only the user's
@@ -48,13 +48,13 @@ closing its pull requests must undo everything it did.
    scripts/find_slow_commands.py --project <the project's folder> --exclude <this session's ID>
    --hours <hours since the last round of the same scope, or 24 on the first>` (its notes give
    `round`; that skill says where the ID is and how to run it on Windows). Leave out `--project` in a
-   round on all projects. It covers what Claude Code and Codex ran in the project and its worktrees
-   over that time: what each program took, the slowest commands, those cut off, and how many long
-   ones overlapped. Sessions in a worktree since removed are missing, which the report says. A
-   message running several programs charges each its whole time, so a program's own cost lies between
-   its `minutes alone` and its `minutes`. A Claude command moved to the background counts only until
-   then, and a Codex command is never marked cut off. Adding `--match <pattern>` counts one command
-   across sessions; run it for each suspect.
+   round on all projects. It shows, for what Claude Code and Codex ran over that time, what each
+   program took, the slowest commands, those cut off, and how many long ones overlapped. With
+   `--project` it counts only the project's folder and current worktrees, so sessions in a worktree
+   since removed are missing, which the report says. A message running several programs charges each
+   its whole time, so a program's own cost lies between its `minutes alone` and its `minutes`. A
+   Claude command moved to the background counts only until then, and a Codex command is never marked
+   cut off. Adding `--match <pattern>` counts one command across sessions; run it for each suspect.
 2. Read what holds the computer now, changing nothing: CPU load, memory use, and the top
    processes by CPU and memory, grouped by the session or checkout that started them.
 3. For the sessions the round covers only, read the task notes (`process-ledger` says where they
