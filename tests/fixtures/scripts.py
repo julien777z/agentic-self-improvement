@@ -120,28 +120,10 @@ def ask_to_continue(tmp_path: Path, session: str, run_script: Callable[..., str]
 
 
 @pytest.fixture
-def garden(tmp_path: Path) -> Path:
-    """Provide a project with a second worktree outside its folder, `greenhouse`."""
-
-    project = tmp_path / "herb garden"
-    (project / "beds").mkdir(parents=True)
-
-    for arguments in (
-        ["init", "--quiet", str(project)],
-        ["-C", str(project), "-c", "user.name=Ada", "-c", "user.email=ada@example.com"]
-        + ["commit", "--quiet", "--allow-empty", "--message", "Plant"],
-        ["-C", str(project), "worktree", "add", "--quiet", str(tmp_path / "greenhouse")],
-    ):
-        subprocess.run(["git", *arguments], check=True)
-
-    return project
-
-
-@pytest.fixture
 def survey(
-    tmp_path: Path, garden: Path, session: str, codex_session: str, run_script: Callable[..., str]
+    tmp_path: Path, session: str, codex_session: str, run_script: Callable[..., str]
 ) -> Callable[..., str]:
-    """Provide the slow-command survey over both agents in a project and Codex in another."""
+    """Provide the slow-command survey over both agents' sessions, an hour old."""
 
     started = datetime.now(UTC) - timedelta(hours=1)
 
@@ -149,7 +131,7 @@ def survey(
         tmp_path / "claude" / "projects" / "garden" / f"{session}.jsonl",
         [
             *create_claude_command(
-                "one", "Bash", "pytest tests → all", started, timedelta(seconds=90), garden / "beds"
+                "one", "Bash", "pytest tests → all", started, timedelta(seconds=90), tmp_path / "garden"
             ),
             *create_claude_command(
                 "two",
@@ -157,7 +139,7 @@ def survey(
                 "python.exe -m ruff.exe check",
                 started,
                 timedelta(seconds=60),
-                garden.parent / "greenhouse",
+                tmp_path / "greenhouse",
             ),
         ],
     )
@@ -166,7 +148,7 @@ def survey(
         tmp_path / "codex" / "sessions" / f"rollout-{codex_session}.jsonl",
         [
             {"payload": {"session_id": codex_session}},
-            create_codex_command("cargo build", started, timedelta(seconds=30), garden),
+            create_codex_command("cargo build", started, timedelta(seconds=30), tmp_path / "herb garden"),
             create_codex_command("swift build", started, timedelta(seconds=20), tmp_path / "orchard"),
         ],
     )

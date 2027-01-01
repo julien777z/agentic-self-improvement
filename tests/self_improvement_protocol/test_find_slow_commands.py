@@ -1,8 +1,6 @@
 from collections.abc import Callable
 from pathlib import Path
 
-import pytest
-
 
 class TestFindSlowCommands:
     """Test that the slow-command survey reads both agents' sessions."""
@@ -31,18 +29,7 @@ class TestFindSlowCommands:
 
         assert [row.split("\t")[0] for row in table[1:]] == ["cargo build", "swift"]
 
-    @pytest.mark.parametrize(
-        ("folder", "programs"),
-        [
-            pytest.param(".", ["pytest", "ruff", "cargo build"], id="repository"),
-            pytest.param("beds", ["pytest"], id="folder_inside"),
-        ],
-    )
-    def test_one_project(
-        self, survey: Callable[..., str], garden: Path, folder: str, programs: list[str]
-    ) -> None:
-        """Test that a project counts only its folder's commands, and a repository its worktrees' too."""
+    def test_folder(self, survey: Callable[..., str], codex_session: str, tmp_path: Path) -> None:
+        """Test that a command's folder prints as the system writes it."""
 
-        table = survey("--project", str(garden / folder)).split("\n\n")[0].splitlines()
-
-        assert [row.split("\t")[0] for row in table[1:]] == programs
+        assert f"\t{tmp_path / 'herb garden'}\t" in survey("--session", codex_session)

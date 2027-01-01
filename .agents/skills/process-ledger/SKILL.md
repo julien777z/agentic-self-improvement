@@ -21,7 +21,6 @@ One JSON file per task, outside any checkout, at `~/.local/state/agent-ledgers/<
 {
   "task": "<one line>",
   "session": "<the owning session's ID>",
-  "project": "<the project's main folder, or `all` for a round on all projects>",
   "plan": [{ "step": "<what it changes>", "status": "next | active | done | blocked" }],
   "decisions": [{ "about": "<subject>", "words": "<the user's words>" }],
   "corrections": [

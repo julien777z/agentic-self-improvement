@@ -13,7 +13,7 @@ trace it to the instruction or tool that caused it, and fix that on a draft pull
 - Runs unattended on the schedule you choose and opens draft pull requests with the fixes.
 - Has a fresh agent review each fix before reporting it done.
 - Runs on macOS, Linux and Windows.
-- Works in one project or all of them, as you choose, and leaves every merge to you.
+- Leaves every merge to you.
 
 ## Set Up
 
@@ -22,15 +22,14 @@ Paste this into your coding agent:
 ```text
 Set up https://github.com/julien777z/agentic-self-improvement:
 
-- Ask me whether to set it up in this project only or globally, for all my projects, and use that for every step.
-- Install its skills: npx skills add julien777z/agentic-self-improvement --skill "*" -y (add -g for global)
-- Turn on the hook its README lists.
+- Install its skills at the user level: npx skills add julien777z/agentic-self-improvement --skill "*" -g -y
+- Turn on the hook its README lists, also at the user level.
 - Ask me when the agent-improvement-autopilot skill should run, such as every day at 8 AM, and add a lasting schedule for it in this harness.
 ```
 
-To install only the skills, run the `npx` command yourself: in the project, or with `-g` for all your
-projects. `-y` picks the agents for you and replaces skills with the same names there; leave it out
-to choose. `npx skills update -p` fetches new versions for a project, and `-g` for a global install.
+To install only the skills, run the `npx` command yourself. `-g` installs them at the user level,
+since they review sessions from every project. `-y` picks the agents for you and replaces user-level
+skills with the same names; leave it out to choose. `npx skills update -g` fetches new versions.
 
 You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 [GitHub CLI](https://cli.github.com/), signed in.
@@ -40,7 +39,7 @@ You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 | Skill | What it does | When it runs |
 |---|---|---|
 | [`self-improvement-protocol`](.agents/skills/self-improvement-protocol/SKILL.md) | Says what counts as waste, when to look, and what is worth fixing. | At milestones and the end of a task. |
-| [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the sessions since its last round, in one project or all of them, and opens draft pull requests fixing the causes of lost time. | On your schedule, or when you ask. |
+| [`agent-improvement-autopilot`](.agents/skills/agent-improvement-autopilot/SKILL.md) | Reviews the sessions since its last round and opens draft pull requests fixing the causes of lost time. | On your schedule, or when you ask. |
 | [`process-ledger`](.agents/skills/process-ledger/SKILL.md) | Keeps a task's private notes and delivers the corrections it queued. | From the start of a task until its final report. |
 
 ## Hooks
@@ -52,12 +51,11 @@ You need Node.js 22.20 or newer, Python 3.12 or newer, `git`, and the
 ## What It Reads
 
 The skills read Claude Code and Codex session transcripts and task notes. A script searches the
-transcripts on your computer and summarizes the commands of the project's sessions, or of every
-project's when you set it up for all of them; the agent then reads the parts that matter. A scheduled
-round also looks at which processes are using the computer. Whatever it reads goes to that agent's
-model provider, including text from sessions you ran with another provider, and transcripts can
-contain secrets. The skills tell agents to keep commands, paths and secrets out of pull requests;
-review each draft before you share it.
+transcripts on your computer, whichever project they come from, and summarizes their commands; the
+agent then reads the parts that matter. A scheduled round also looks at which processes are using the
+computer. Whatever it reads goes to that agent's model provider, including text from sessions you ran
+with another provider, and transcripts can contain secrets. The skills tell agents to keep commands,
+paths and secrets out of pull requests; review each draft before you share it.
 
 ## Local Development
 
